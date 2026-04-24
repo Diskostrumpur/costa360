@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Costa360Tours — Immersive Virtual Tours for Costa Blanca Real Estate</title>
+<meta name="description" content="Professional 360° virtual tours for real estate agencies along the Costa Blanca. Let buyers explore properties from anywhere in the world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0b1222;
+    --navy-mid: #131d30;
+    --navy-light: #1c2a42;
+    --gold: #c9a84c;
+    --gold-light: #e2c47a;
+    --gold-pale: #f5e9cc;
+    --cream: #faf7f0;
+    --text-muted: rgba(250,247,240,0.55);
+    --text-mid: rgba(250,247,240,0.80);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5vw;
+    background: linear-gradient(to bottom, rgba(11,18,34,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 5vw 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 30%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 100% 80% at 50% 100%, rgba(28,42,66,0.9) 0%, transparent 60%),
+      linear-gradient(160deg, #0b1222 0%, #131d30 50%, #0f1928 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.08;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 820px; }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-mid);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 0.9rem 2.2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    padding: 0.9rem 2.2rem;
+    border-radius: 2px;
+    border: 1px solid rgba(250,247,240,0.25);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-1px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: float 2.5s ease-in-out infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(5px); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5vw; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--cream);
+    margin-bottom: 1.25rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  .section-body {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ── WHAT WE DO ── */
+  .what { background: var(--navy); }
+  .what-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-top: 2rem;
+  }
+  .feature {
+    padding: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.02);
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .feature:hover {
+    border-color: rgba(201,168,76,0.35);
+    background: rgba(201,168,76,0.04);
+  }
+  .feature-icon {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+  .feature h3 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .feature p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .process { background: var(--navy-mid); }
+  .process-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .process-inner .section-body { margin: 0 auto 3.5rem; }
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem; left: calc(16.66% + 1rem); right: calc(16.66% + 1rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+  .step { padding: 0 1.5rem; text-align: center; }
+  .step-num {
+    width: 3.5rem; height: 3.5rem;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--gold);
+    background: var(--navy-mid);
+    position: relative; z-index: 1;
+  }
+  .step h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .step p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--navy); }
+  .pricing-inner { max-width: 1100px; margin: 0 auto; }
+  .pricing-header { text-align: center; margin-bottom: 3.5rem; }
+  .pricing-header .section-body { margin: 0 auto; }
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .plan {
+    padding: 2rem 1.75rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.02);
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .plan:hover { transform: translateY(-3px); }
+  .plan.featured {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(201,168,76,0.04);
+  }
+  .plan-badge {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 0.3rem 0.9rem;
+    border-radius: 0 0 3px 3px;
+  }
+  .plan-name {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    padding-top: 0.5rem;
+  }
+  .plan-price {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .plan-price sup {
+    font-size: 1.2rem;
+    vertical-align: super;
+    font-weight: 300;
+  }
+  .plan-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .plan-divider {
+    height: 1px;
+    background: rgba(201,168,76,0.15);
+    margin-bottom: 1.5rem;
+  }
+  .plan-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+  .plan-features li {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .plan-features li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 0.1em;
+  }
+  .plan-cta {
+    display: block; text-align: center;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 0.75rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .plan-cta:hover { background: var(--gold-light); }
+  .plan-cta.outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(250,247,240,0.2);
+  }
+  .plan-cta.outline:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    background: transparent;
+  }
+
+  /* ── WHY US ── */
+  .why { background: var(--navy-mid); }
+  .why-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .stat {
+    padding: 1.75rem 1.5rem;
+    border-left: 2px solid var(--gold);
+    background: rgba(201,168,76,0.03);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+  .why-points {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .why-point {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .why-point-icon {
+    width: 2rem; height: 2rem; flex-shrink: 0;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-top: 0.1rem;
+  }
+  .why-point h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+  .why-point p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--navy-light); }
+  .contact-inner {
+    max-width: 600px; margin: 0 auto;
+    text-align: center;
+  }
+  .contact-inner .section-body { margin: 0 auto 2.5rem; }
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1rem;
+    text-align: left;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .field label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .field input, .field textarea, .field select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--text-muted); }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: rgba(201,168,76,0.6);
+  }
+  .field select option { background: var(--navy); color: var(--cream); }
+  .field textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    border: none;
+    padding: 1rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+  }
+  .footer-logo span { color: var(--gold); }
+  footer p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .footer-links {
+    display: flex; gap: 1.5rem; list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── TOUR DEMO EMBED PLACEHOLDER ── */
+  .tour-demo {
+    background: var(--navy-mid);
+    padding: 5rem 5vw;
+  }
+  .tour-demo-inner { max-width: 1100px; margin: 0 auto; }
+  .tour-embed {
+    aspect-ratio: 16/9;
+    background: var(--navy-light);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .tour-embed-inner {
+    text-align: center;
+    z-index: 1;
+  }
+  .tour-play {
+    width: 5rem; height: 5rem;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .tour-play:hover { background: rgba(201,168,76,0.1); }
+  .tour-play-icon {
+    width: 0; height: 0;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-left: 22px solid var(--gold);
+    margin-left: 4px;
+  }
+  .tour-embed-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .tour-embed-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 5vw; }
+    .nav-links { display: none; }
+    .what-inner, .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .features, .stats { grid-template-columns: 1fr; }
+    .plans { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 2.5rem; }
+    .steps::before { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Costa<span>360</span>Tours</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Costa Blanca · Professional 360° Tours</div>
+    <h1>Let buyers <em>step inside</em><br>before they arrive</h1>
+    <p class="hero-sub">Immersive virtual tours that showcase Costa Blanca properties to the world — helping real estate agencies close more deals, faster.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request a tour</a>
+      <a href="#services" class="btn-secondary">See what's included</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="what" id="services">
+  <div class="what-inner">
+    <div class="fade-up">
+      <div class="section-label">What we offer</div>
+      <h2 class="section-title">360° tours built for<br><em>Costa Blanca real estate</em></h2>
+      <p class="section-body">We shoot, edit and deliver fully interactive virtual tours — ready to embed in your listings, share with international buyers, and print as QR codes for your brochures.</p>
+    </div>
+    <div class="features fade-up">
+      <div class="feature">
+        <div class="feature-icon">◉</div>
+        <h3>Interactive walkthroughs</h3>
+        <p>Buyers navigate every room at their own pace, from anywhere in the world.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⧉</div>
+        <h3>Listing embeds</h3>
+        <p>One line of code drops the tour directly into your Idealista, Kyero, or agency website listing.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⬡</div>
+        <h3>QR code delivery</h3>
+        <p>Printed QR codes link to the live tour — perfect for window displays and brochures.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">◈</div>
+        <h3>Hotspot labelling</h3>
+        <p>Highlight features — sea views, pool, parking — with clickable info points inside the tour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOUR DEMO -->
+<div class="tour-demo" id="demo">
+  <div class="tour-demo-inner">
+    <div class="section-label fade-up">Live demo</div>
+    <h2 class="section-title fade-up">See a tour in action</h2>
+    <div class="tour-embed fade-up">
+      <div class="tour-embed-bg"></div>
+      <div class="tour-embed-inner">
+        <div class="tour-play">
+          <div class="tour-play-icon"></div>
+        </div>
+        <p class="tour-embed-label">Sample virtual tour — Costa Blanca villa</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="process" id="how">
+  <div class="process-inner">
+    <div class="section-label fade-up">The process</div>
+    <h2 class="section-title fade-up">From shoot to live tour<br><em>in 48 hours</em></h2>
+    <p class="section-body fade-up">A streamlined workflow means minimal disruption to your listing schedule.</p>
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-num">I</div>
+        <h3>We shoot</h3>
+        <p>One visit to the property. We capture every room with professional 360° equipment — typically under two hours.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">II</div>
+        <h3>We edit & build</h3>
+        <p>We process the images, build the interactive tour, add hotspots, and optimise for fast loading on any device.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">III</div>
+        <h3>You publish</h3>
+        <p>You receive a link, an embed code, and a print-ready QR code. The tour is live and ready to share within 48 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header">
+      <div class="section-label fade-up">Transparent pricing</div>
+      <h2 class="section-title fade-up">Choose the right package</h2>
+      <p class="section-body fade-up">All packages include a fully hosted, shareable tour link and QR code. No hidden fees.</p>
+    </div>
+    <div class="plans">
+      <div class="plan fade-up">
+        <div class="plan-name">Essential</div>
+        <div class="plan-price"><sup>€</sup>149</div>
+        <p class="plan-desc">Perfect for apartments and smaller properties. Professional quality, fast turnaround.</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Up to 10 scenes</li>
+          <li>Hosted tour link</li>
+          <li>Embed code for listings</li>
+          <li>QR code included</li>
+          <li>48h delivery</li>
+        </ul>
+        <a href="#contact" class="plan-cta outline">Get started</a>
+      </div>
+      <div class="plan featured fade-up">
+        <div class="plan-badge">Most popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price"><sup>€</sup>249</div>
+        <p class="plan-desc">Ideal for villas and larger homes. Includes branded customisation and floor plan overlay.</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Up to 20 scenes</li>
+          <li>Branded tour (logo + colours)</li>
+          <li>Hotspot info points</li>
+          <li>Floor plan overlay</li>
+          <li>Embed code & QR code</li>
+          <li>48h delivery</li>
+        </ul>
+        <a href="#contact" class="plan-cta">Get started</a>
+      </div>
+      <div class="plan fade-up">
+        <div class="plan-name">Luxury</div>
+        <div class="plan-price"><sup>€</sup>399</div>
+        <p class="plan-desc">For premium listings that demand an outstanding first impression.</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Unlimited scenes</li>
+          <li>Full brand customisation</li>
+          <li>Aerial exterior shots</li>
+          <li>Walkthrough guide mode</li>
+          <li>Analytics dashboard</li>
+          <li>Priority 24h delivery</li>
+        </ul>
+        <a href="#contact" class="plan-cta outline">Get started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="about">
+  <div class="why-inner">
+    <div class="stats fade-up">
+      <div class="stat">
+        <div class="stat-num">360°</div>
+        <div class="stat-label">Fully immersive — every corner captured</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">48h</div>
+        <div class="stat-label">From shoot to live, published tour</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3×</div>
+        <div class="stat-label">More enquiries on listings with virtual tours*</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Hosted forever — no monthly fees</div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="section-label">Why Costa360Tours</div>
+      <h2 class="section-title">Local expertise,<br><em>international reach</em></h2>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-point-icon">📍</div>
+          <div>
+            <h4>Costa Blanca based</h4>
+            <p>We operate along the entire Costa Blanca coast. Fast booking, same-week shoots.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">🌍</div>
+          <div>
+            <h4>Built for international buyers</h4>
+            <p>Most Costa Blanca buyers are overseas. Give them a reason to enquire before they fly.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">⚡</div>
+          <div>
+            <h4>No tech headaches</h4>
+            <p>We handle everything — shooting, editing, hosting. You get a link and a QR code.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label fade-up">Get in touch</div>
+    <h2 class="section-title fade-up">Book your first tour</h2>
+    <p class="section-body fade-up">Tell us about your property and we'll get back to you within one business day.</p>
+    <form class="contact-form fade-up" name="contact" method="POST" data-netlify="true" action="/thanks">
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="María García" required>
+        </div>
+        <div class="field">
+          <label for="agency">Agency name</label>
+          <input type="text" id="agency" name="agency" placeholder="Costa Sol Realty">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="maria@costasolrealty.com" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone / WhatsApp</label>
+          <input type="tel" id="phone" name="phone" placeholder="+34 612 345 678">
+        </div>
+      </div>
+      <div class="field">
+        <label for="package">Package interest</label>
+        <select id="package" name="package">
+          <option value="">Not sure yet</option>
+          <option value="essential">Essential — €149</option>
+          <option value="pro">Pro — €249</option>
+          <option value="luxury">Luxury — €399</option>
+          <option value="multiple">Multiple properties</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Tell us about the property</label>
+        <textarea id="message" name="message" placeholder="Location, property type, any specific requirements…"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send enquiry →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Costa<span>360</span>Tours</div>
+  <p>© 2025 Costa360Tours · San Fulgencio, Costa Blanca, Spain</p>
+  <ul class="footer-links">
+    <li><a href="mailto:hello@costa360tours.com">hello@costa360tours.com</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+document.querySelector('.tour-play').addEventListener('click', function() {
+  this.innerHTML = '<span style="font-size:0.85rem;color:var(--gold-light);letter-spacing:0.08em;">Replace with<br>Kuula embed</span>';
+});
+</script>
+</body>
+</html>
